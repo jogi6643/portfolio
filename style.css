@@ -95,6 +95,76 @@ body.theme-ember {
     --text-muted: #9d7c4d;           /* 5.2:1 */
 }
 
+/* ========== LIGHT / WHITE BACKGROUND THEMES ========== */
+/* Option 1: Pure White — Indigo × Cyan (Clean AI Lab / SaaS) */
+body.theme-paper {
+    --bg-dark: #ffffff;
+    --bg-rgb: 255, 255, 255;
+    --bg-card: #f8fafc;
+    --bg-surface: #f1f5f9;
+
+    --border-dim: rgba(15, 23, 42, 0.10);
+    --border-bright: rgba(79, 70, 229, 0.32);
+
+    --accent: #4f46e5;               /* Deep Indigo */
+    --accent-light: #4338ca;         /* High-contrast Indigo for text on white */
+    --accent-2: #0891b2;             /* Crisp Cyan */
+    --accent-dim: rgba(79, 70, 229, 0.08);
+    --accent-bright: rgba(79, 70, 229, 0.18);
+    --accent-rgb: 79, 70, 229;
+    --accent-2-rgb: 8, 145, 178;
+
+    --text-primary: #0f172a;         /* Slate 900 */
+    --text-secondary: #334155;       /* Slate 700 */
+    --text-muted: #64748b;           /* Slate 500 */
+}
+
+/* Option 2: Warm White (Ivory) — Emerald × Teal (Editorial / Healthcare AI) */
+body.theme-ivory {
+    --bg-dark: #fcfbf7;
+    --bg-rgb: 252, 251, 247;
+    --bg-card: #ffffff;
+    --bg-surface: #f3f6f4;
+
+    --border-dim: rgba(17, 24, 39, 0.10);
+    --border-bright: rgba(5, 150, 105, 0.32);
+
+    --accent: #059669;               /* Deep Emerald */
+    --accent-light: #047857;         /* High-contrast Emerald */
+    --accent-2: #0d9488;             /* Teal */
+    --accent-dim: rgba(5, 150, 105, 0.08);
+    --accent-bright: rgba(5, 150, 105, 0.18);
+    --accent-rgb: 5, 150, 105;
+    --accent-2-rgb: 13, 148, 136;
+
+    --text-primary: #111827;         /* Gray 900 */
+    --text-secondary: #374151;       /* Gray 700 */
+    --text-muted: #4b5563;           /* Gray 600 */
+}
+
+/* Option 3: Cool Alabaster — Royal Blue × Violet (Spec-Sheet Engineering) */
+body.theme-slate {
+    --bg-dark: #f8fafc;
+    --bg-rgb: 248, 250, 252;
+    --bg-card: #ffffff;
+    --bg-surface: #eff6ff;
+
+    --border-dim: rgba(15, 23, 42, 0.10);
+    --border-bright: rgba(37, 99, 235, 0.32);
+
+    --accent: #2563eb;               /* Royal Blue */
+    --accent-light: #1d4ed8;         /* High-contrast Blue */
+    --accent-2: #7c3aed;             /* Rich Violet */
+    --accent-dim: rgba(37, 99, 235, 0.08);
+    --accent-bright: rgba(37, 99, 235, 0.18);
+    --accent-rgb: 37, 99, 235;
+    --accent-2-rgb: 124, 58, 237;
+
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+}
+
 /* Scroll Progress Bar */
 .scroll-progress {
     position: fixed;
@@ -146,6 +216,16 @@ body.theme-ember {
 .theme-btn-azure  { background: linear-gradient(135deg, #38bdf8, #818cf8); }
 .theme-btn-mint   { background: linear-gradient(135deg, #22c55e, #67e8f9); }
 .theme-btn-ember  { background: linear-gradient(135deg, #f97316, #f43f5e); }
+.theme-btn-paper  { background: linear-gradient(135deg, #ffffff 45%, #4f46e5 55%); border-color: rgba(15, 23, 42, 0.25); }
+.theme-btn-ivory  { background: linear-gradient(135deg, #fcfbf7 45%, #059669 55%); border-color: rgba(15, 23, 42, 0.25); }
+.theme-btn-slate  { background: linear-gradient(135deg, #f1f5f9 45%, #2563eb 55%); border-color: rgba(15, 23, 42, 0.25); }
+
+.theme-divider {
+    width: 1px;
+    height: 12px;
+    background: var(--border-bright);
+    margin: 0 2px;
+}
 
 /* Keyboard focus ring for the swatches (they were unreachable by keyboard) */
 .theme-btn:focus-visible {
@@ -1836,6 +1916,84 @@ img:hover {
     66%  { transform: translate(-40px, 100px) scale(0.92); }
     100% { transform: translate(-70px, -80px) scale(1.08); }
 }
+
+/* ========== LIGHT / WHITE MODE OVERRIDES ========== */
+body.is-light .theme-selector {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: var(--border-dim);
+}
+
+body.is-light .custom-cursor {
+    mix-blend-mode: normal;
+}
+
+body.is-light .glow-card {
+    background: var(--bg-card) !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+body.is-light .glow-card:hover {
+    box-shadow: 0 18px 40px rgba(var(--accent-rgb), 0.12), 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+body.is-light .dashboard-panel {
+    background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.04) 0%, #ffffff 65%);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08), 0 0 40px rgba(var(--accent-rgb), 0.08);
+}
+
+body.is-light .dashboard-header,
+body.is-light .sys-chart-container {
+    background: var(--bg-surface);
+}
+
+body.is-light .monitor-val {
+    color: var(--text-primary);
+}
+
+body.is-light .monitor-val.success {
+    color: var(--accent);
+}
+
+body.is-light .terminal-container {
+    background: var(--bg-surface);
+    border-color: var(--border-dim);
+}
+
+body.is-light .terminal-line.response-msg,
+body.is-light #terminalInput {
+    color: var(--text-primary);
+}
+
+body.is-light .terminal-input-row {
+    border-top-color: var(--border-dim);
+}
+
+body.is-light .terminal-history::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.2);
+}
+
+body.is-light .project-tags span {
+    background: rgba(var(--accent-rgb), 0.08);
+    color: var(--accent);
+    border-color: rgba(var(--accent-rgb), 0.18);
+}
+
+body.is-light .btn-primary {
+    color: #ffffff;
+}
+
+body.is-light .btn-primary:hover {
+    background: var(--accent-light);
+    color: #ffffff;
+}
+
+body.is-light .blob {
+    mix-blend-mode: multiply;
+}
+
+body.is-light .blob-1 { opacity: 0.12; }
+body.is-light .blob-2 { opacity: 0.10; }
+body.is-light .blob-3 { opacity: 0.07; }
 
 /* ========== REDUCED MOTION ==========
    The page runs a permanent blob animation, a typewriter and a 300ms canvas
